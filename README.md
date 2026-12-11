@@ -24,7 +24,8 @@ The demo can run on CPU or on a CUDA-enabled GPU.
 
 ## Dataset setup
 
-Download `W-JEPA-demo-data.zip` from the **Releases** page and extract it into the repository root.
+1. Download `W-JEPA-demo-data.zip` from the [Releases page](https://github.com/sarmenti1/JEPA/releases).
+2. Extract the archive into the repository root. It contains `data/laboratory/` and `data/field/`, with 1,000 paired spectra and water-quality measurements in each folder.
 
 ```text
 data/
