@@ -22,30 +22,29 @@ python -m pip install -r requirements.txt
 
 The demo can run on CPU or on a CUDA-enabled GPU.
 
-## Dataset setup
+## Dataset Setup
 
-1. Download `W-JEPA-demo-data.zip` from the [Releases page](https://github.com/sarmenti1/JEPA/releases).
-2. Extract the archive into the repository root. It contains `data/laboratory/` and `data/field/`, with 1,000 paired spectra and water-quality measurements in each folder.
+Download `W-JEPA-demo-data.zip` from the [Releases page](https://github.com/sarmenti1/JEPA/releases) and extract it into the repository root.
 
-```text
-data/
-├── laboratory/
-│   ├── spec_demo.csv
-│   └── trait_demo.csv
-└── field/
-    ├── spec_demo.csv
-    └── trait_demo.csv
-```
+### Data Format
 
-| Subset | Paired samples | Contents |
-| --- | ---: | --- |
-| Laboratory | 1,000 | Laboratory spectra and reference measurements |
-| Field | 1,000 | Field spectra and reference measurements, with 250 samples from each of four regions |
+Use the same CSV format for your own data.
 
-- **Spectra (`spec_demo.csv`).** Each row contains a unique `uid` and 509 absorbance values. Column names are wavelengths from `200` to `708` nm in ascending order at 1 nm intervals.
-- **Reference measurements (`trait_demo.csv`).** Each row contains the matching `uid`, `COD` (mg/L), `TN` (mg/L), and `Turb` (NTU). The field file also contains a `region` column.
+**Spectra file (`spec_demo.csv`).** Each row contains a unique sample ID (`uid`) followed by absorbance values at 1 nm intervals from 200 to 708 nm. The column names are the wavelengths in nanometers, ordered from `200` to `708`.
 
-For pretraining, supply the spectra CSV. For supervised training and evaluation, use the same `uid` for each spectrum and its corresponding reference measurements.
+| uid | 200 | 201 | 202 | … | 708 |
+| --- | ---: | ---: | ---: | :---: | ---: |
+| field-0001 | 0.102218 | 0.118315464 | 0.121420868 | … | -0.0306 |
+| field-0002 | 0.719614045 | 0.733251415 | 0.699205083 | … | 0.162811228 |
+
+**Water-quality measurements file (`trait_demo.csv`).** Each row contains the matching `uid` and reference measurements for chemical oxygen demand (`COD`, mg/L), total nitrogen (`TN`, mg/L), and turbidity (`Turb`, NTU). The field measurements file also includes a `region` column.
+
+| uid | COD | TN | Turb | region |
+| --- | ---: | ---: | ---: | --- |
+| field-0001 | 9.047 | 0.320 | 0.782 | EL |
+| field-0002 | 15.099 | 8.149 | 9.921 | EL |
+
+Use the same `uid` in both files to match each spectrum to its reference measurements. Only the spectra file is needed for self-supervised pretraining.
 
 ## Usage
 
