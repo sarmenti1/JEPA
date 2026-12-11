@@ -1,0 +1,66 @@
+data:
+  batch_size: 64
+  num_workers: 0
+  pin_mem: false
+  spec_path: laboratory/spec_demo.csv
+  trait_path: laboratory/trait_demo.csv
+  trait_name: TN
+  trait_name_list:
+  - COD
+  - TN
+  - Turb
+  proportion: 100
+  fold_idx: 0
+  n_splits: 5
+  use_group_kfold: false
+  repeats_per_group: 1
+  domain_generalization:
+    test_region: null
+    region_column: region
+  validation:
+    enabled: true
+    spec_path: null
+    trait_path: null
+    ratio: 0.2
+    seed: 42
+    tag: val
+meta:
+  seed: 42
+  model_size: tiny
+  output_tag: Demo
+  patch_size: 10
+ckpt:
+  up_checkpoint: demo_tiny/final.pth.tar
+  down_checkpoint: auto
+  down_checkpoint_dict:
+    COD: Demo_COD_val_ppt100-best.pth.tar
+    TN: Demo_TN_val_ppt100-best.pth.tar
+    Turb: Demo_Turb_val_ppt100-best.pth.tar
+plot:
+  eval_single_csv: log/results/Demo_TN_val_ppt100.csv
+preprocessing:
+  wavelength_start: 200
+  wavelength_end: 708
+  original_length: 509
+  padded_length: 510
+  padding_mode: replicate_last
+  sg_enabled: true
+  sg_window_length: 11
+  sg_polyorder: 2
+  sg_mode: interp
+  apply_sg_before_derivatives: true
+robust:
+  enabled: false
+  input_preprocess: snv
+  target_transform: auto
+  target_transform_by_trait:
+    COD: sqrt
+    TN: sqrt
+    Turb: raw
+  weight_mode: tail
+  loss: smooth_l1
+  huber_beta: 0.5
+  tail_power: 2.0
+  weight_cap: 3.0
+  n_bins: 5
+  tag_prefix: Robust

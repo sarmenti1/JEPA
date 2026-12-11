@@ -1,0 +1,102 @@
+data:
+  batch_size: 64
+  num_workers: 0
+  pin_mem: false
+  spec_path: field/spec_demo.csv
+  trait_path: field/trait_demo.csv
+  trait_name: TN
+  proportion: 100
+  fold_idx: 0
+  n_splits: 5
+  use_group_kfold: false
+  repeats_per_group: 1
+  domain_generalization:
+    test_region: null
+    region_column: region
+  validation:
+    enabled: true
+    spec_path: null
+    trait_path: null
+    ratio: 0.2
+    seed: 42
+    tag: val
+logging:
+  tag: field_demo_tiny
+  log_freq: 1
+  checkpoint_freq: 10
+mask:
+  num_tgt_blk: 4
+  tgt_p_len: 4
+  ctx_p_len: 16
+  context_strategy: paper_available_window
+  guard_size: 0
+  audit_trials: 32
+meta:
+  seed: 42
+  use_bfloat16: false
+  model_size: tiny
+  output_tag: FieldDemo
+  patch_size: 10
+  up_checkpoint: field_demo_tiny/final.pth.tar
+  load_up_checkpoint: false
+  pred_emb_dim: 96
+  pred_depth: 2
+  load_opt_up: false
+  cache_feature: true
+  freeze_upstream: true
+optimization:
+  final_lr: 1.0e-06
+  final_weight_decay: 0.05
+  ipe_scale: 1.0
+  lr: 1.0e-05
+  start_lr: 5.0e-06
+  warmup: 0
+  weight_decay: 0.02
+  epochs_up: 1
+  early_stop_patience: 0
+  gradient_accumulation_steps: 1
+  ema:
+  - 0.996
+  - 1.0
+  epochs_down: 1
+  pretrain_start_lr: 5.0e-06
+  pretrain_lr: 1.0e-05
+  pretrain_final_lr: 1.0e-06
+  pretrain_weight_decay: 0.02
+  pretrain_final_weight_decay: 0.05
+  pretrain_warmup: 0
+  downstream_start_lr: 2.0e-05
+  downstream_lr: 0.0001
+  downstream_final_lr: 1.0e-06
+  downstream_weight_decay: 0.02
+  downstream_final_weight_decay: 0.4
+  downstream_warmup_epochs: 0
+preprocessing:
+  wavelength_start: 200
+  wavelength_end: 708
+  original_length: 509
+  padded_length: 510
+  padding_mode: replicate_last
+  sg_enabled: true
+  sg_window_length: 11
+  sg_polyorder: 2
+  sg_mode: interp
+  apply_sg_before_derivatives: true
+diagnostics:
+  every_epochs: 10
+  batch_size: 4
+robust:
+  enabled: false
+  input_preprocess: snv
+  target_transform: auto
+  target_transform_by_trait:
+    COD: sqrt
+    TN: sqrt
+    Turb: raw
+  weight_mode: tail
+  loss: smooth_l1
+  huber_beta: 0.5
+  tail_power: 2.0
+  weight_cap: 3.0
+  n_bins: 5
+  tag_prefix: Robust
